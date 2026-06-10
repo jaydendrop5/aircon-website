@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcticAir — Premium Air Conditioning Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0F172A;
+      --navy-mid: #1E293B;
+      --navy-light: #334155;
+      --white: #FFFFFF;
+      --gray: #F8FAFC;
+      --gray-mid: #E2E8F0;
+      --gray-text: #64748B;
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-glow: rgba(37,99,235,0.15);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(15,23,42,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.2rem; font-weight: 800; color: var(--white);
+      text-decoration: none; letter-spacing: -0.3px;
+    }
+    .nav-logo svg { color: var(--blue); }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue); color: var(--white) !important;
+      padding: 9px 20px; border-radius: var(--radius-sm);
+      font-weight: 600 !important; transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--blue-dark) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .hero-bg-glow {
+      position: absolute; top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg-glow-2 {
+      position: absolute; bottom: -150px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.3);
+      color: #93C5FD; font-size: 0.78rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 50px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; background: #3B82F6; border-radius: 50%; display: inline-block; }
+    .hero-headline {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 800; line-height: 1.1;
+      color: var(--white); letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+    .hero-headline .accent { color: var(--blue); }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.6);
+      max-width: 460px; line-height: 1.7;
+      margin-bottom: 36px; font-weight: 400;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue); color: var(--white);
+      padding: 14px 26px; border-radius: var(--radius-sm);
+      font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      transition: all 0.2s; border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,99,235,0.5); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--white);
+      padding: 14px 26px; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      transition: all 0.2s; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+    .hero-trust {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      padding: 12px 18px; width: fit-content;
+    }
+    .hero-trust svg { color: #22C55E; flex-shrink: 0; }
+    .hero-trust-text { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.4; }
+    .hero-trust-text strong { color: var(--white); display: block; font-size: 0.88rem; }
+
+    .hero-image-wrap {
+      position: relative; display: flex; justify-content: center; align-items: center;
+    }
+    .hero-image-card {
+      position: relative; border-radius: var(--radius-lg);
+      overflow: hidden; width: 100%; max-width: 480px;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+    .hero-image-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(37,99,235,0.15) 0%, transparent 50%);
+      z-index: 1;
+    }
+    /* SVG illustration inside hero card */
+    .hero-illustration {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-stat-card {
+      position: absolute; bottom: -20px; left: -30px;
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+    .hero-stat-card .stat-num {
+      font-size: 1.6rem; font-weight: 800; color: var(--navy);
+      letter-spacing: -1px; line-height: 1;
+    }
+    .hero-stat-card .stat-label { font-size: 0.75rem; color: var(--gray-text); margin-top: 2px; font-weight: 500; }
+    .hero-badge {
+      position: absolute; top: 24px; right: -20px;
+      background: var(--blue); color: var(--white);
+      border-radius: var(--radius-md); padding: 12px 16px;
+      box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+      z-index: 2; text-align: center;
+    }
+    .hero-badge .badge-num { font-size: 1.4rem; font-weight: 800; line-height: 1; }
+    .hero-badge .badge-label { font-size: 0.68rem; font-weight: 600; opacity: 0.85; white-space: nowrap; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 96px 5%; }
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--blue); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-headline {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.8px;
+      color: var(--navy); line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--gray-text);
+      max-width: 520px; line-height: 1.7;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+    .inner { max-width: 1200px; margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--gray); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      border: 1px solid var(--gray-mid);
+      transition: all 0.3s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--blue); opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(15,23,42,0.1); border-color: transparent; }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--blue-glow); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 24px; color: var(--blue);
+    }
+    .service-card h3 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+      color: var(--navy); letter-spacing: -0.2px;
+    }
+    .service-card p {
+      font-size: 0.88rem; color: var(--gray-text);
+      line-height: 1.65;
+    }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 20px; color: var(--blue); font-size: 0.85rem;
+      font-weight: 600; text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* ── WHY US ── */
+    #why { background: var(--navy); }
+    #why .section-headline { color: var(--white); }
+    #why .section-sub { color: rgba(255,255,255,0.5); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg); padding: 36px;
+      display: flex; gap: 24px; align-items: flex-start;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .why-card:hover { background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.25); }
+    .why-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(37,99,235,0.15); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #60A5FA;
+    }
+    .why-card h3 {
+      font-size: 1.1rem; font-weight: 700; color: var(--white);
+      margin-bottom: 8px; letter-spacing: -0.2px;
+    }
+    .why-card p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--white); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .review-card {
+      background: var(--gray); border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      border: 1px solid var(--gray-mid);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .review-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(15,23,42,0.08); }
+    .stars { display: flex; gap: 4px; margin-bottom: 20px; color: #F59E0B; }
+    .review-text {
+      font-size: 0.95rem; color: var(--navy-light);
+      line-height: 1.75; margin-bottom: 28px;
+      font-style: italic;
+    }
+    .reviewer {
+      display: flex; align-items: center; gap: 14px;
+      padding-top: 20px; border-top: 1px solid var(--gray-mid);
+    }
+    .reviewer-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: var(--white);
+      flex-shrink: 0;
+    }
+    .reviewer-name { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+    .reviewer-meta { font-size: 0.78rem; color: var(--gray-text); margin-top: 1px; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--gray); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start;
+    }
+    .contact-info h2 {
+      font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+      font-weight: 800; color: var(--navy); letter-spacing: -0.8px;
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .contact-info p { color: var(--gray-text); line-height: 1.7; margin-bottom: 36px; }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 16px;
+      margin-bottom: 22px;
+    }
+    .contact-detail-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--blue-glow); display: flex; align-items: center;
+      justify-content: center; color: var(--blue); flex-shrink: 0;
+    }
+    .contact-detail-text .label {
+      font-size: 0.75rem; color: var(--gray-text); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .contact-detail-text a, .contact-detail-text span {
+      display: block; font-weight: 600; color: var(--navy);
+      text-decoration: none; font-size: 0.95rem; margin-top: 2px;
+      transition: color 0.2s;
+    }
+    .contact-detail-text a:hover { color: var(--blue); }
+
+    .contact-form {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 40px; border: 1px solid var(--gray-mid);
+      box-shadow: 0 4px 24px rgba(15,23,42,0.06);
+    }
+    .contact-form h3 {
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 28px;
+      color: var(--navy); letter-spacing: -0.2px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 8px; letter-spacing: 0.01em;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 13px 16px;
+      border: 1.5px solid var(--gray-mid);
+      border-radius: var(--radius-sm); background: var(--gray);
+      font-family: inherit; font-size: 0.9rem; color: var(--navy);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+      background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%; padding: 15px;
+      background: var(--blue); color: var(--white);
+      border: none; border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); padding: 64px 5% 32px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+    .footer-brand p {
+      font-size: 0.85rem; color: rgba(255,255,255,0.45);
+      line-height: 1.7; margin-top: 14px; max-width: 260px;
+    }
+    .footer-col h4 {
+      font-size: 0.8rem; font-weight: 700; color: var(--white);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 0.85rem; color: rgba(255,255,255,0.45);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero-image-card { animation: float 6s ease-in-out infinite; }
+    .hero-content > * { animation: fadeUp 0.7s ease both; }
+    .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+    .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-image-wrap { order: -1; }
+      .hero-stat-card { left: 0; bottom: -10px; }
+      .hero-badge { right: 0; top: 16px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      section { padding: 72px 4%; }
+      .hero-image-card { max-width: 340px; }
+    }
+    @media (max-width: 480px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+    </svg>
+    ArcticAir
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow-2"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span></span> Singapore's #1 Aircon Specialists</div>
+      <h1 class="hero-headline">
+        Cool Comfort,<br>
+        <span class="accent">Perfectly Delivered.</span>
+      </h1>
+      <p class="hero-sub">
+        Fast, reliable air conditioning services with guaranteed workmanship. From routine servicing to full installations — we keep your space cool, always.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:+6591234567" class="btn-primary">
+          <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call Now: +65 9123 4567
+        </a>
+        <a href="#contact" class="btn-outline">
+          Get Free Quote
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <div class="hero-trust-text">
+          <strong>Licensed &amp; Fully Insured</strong>
+          BCA Registered · 10+ Years in Business
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-image-card">
+        <div class="hero-illustration">
+          <svg width="280" height="320" viewBox="0 0 280 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Technician figure -->
+            <circle cx="140" cy="72" r="36" fill="#334155"/>
+            <circle cx="140" cy="68" r="28" fill="#475569"/>
+            <!-- Face -->
+            <circle cx="131" cy="64" r="3" fill="#94A3B8"/>
+            <circle cx="149" cy="64" r="3" fill="#94A3B8"/>
+            <path d="M132 76 Q140 82 148 76" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <!-- Body / uniform -->
+            <path d="M90 140 Q88 110 100 105 L120 100 Q140 108 140 108 Q140 108 160 100 L180 105 Q192 110 190 140 Z" fill="#1E3A5F"/>
+            <!-- Uniform accent - blue stripe -->
+            <path d="M108 103 L108 140" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+            <path d="M172 103 L172 140" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+            <!-- ID badge -->
+            <rect x="124" y="110" width="32" height="20" rx="4" fill="#2563EB" opacity="0.8"/>
+            <rect x="128" y="114" width="20" height="3" rx="1.5" fill="white" opacity="0.7"/>
+            <rect x="128" y="119" width="14" height="2" rx="1" fill="white" opacity="0.5"/>
+            <!-- Arms -->
+            <path d="M100 108 Q72 120 68 150 Q66 162 76 165 Q88 168 94 152 L104 130" fill="#334155"/>
+            <path d="M180 108 Q208 120 212 150 Q214 162 204 165 Q192 168 186 152 L176 130" fill="#334155"/>
+            <!-- Tool in right hand -->
+            <rect x="200" y="150" width="6" height="28" rx="3" fill="#94A3B8" transform="rotate(-20 203 164)"/>
+            <rect x="198" y="148" width="10" height="6" rx="2" fill="#64748B" transform="rotate(-20 203 151)"/>
+            <!-- Legs -->
+            <path d="M108 140 L98 210 Q96 220 108 222 Q118 224 120 212 L128 165" fill="#1E3A5F"/>
+            <path d="M172 140 L182 210 Q184 220 172 222 Q162 224 160 212 L152 165" fill="#1E3A5F"/>
+            <!-- Shoes -->
+            <ellipse cx="104" cy="222" rx="14" ry="6" fill="#0F172A"/>
+            <ellipse cx="176" cy="222" rx="14" ry="6" fill="#0F172A"/>
+            <!-- AC Unit in background -->
+            <rect x="20" y="180" width="80" height="50" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+            <rect x="26" y="188" width="68" height="28" rx="6" fill="#0F172A"/>
+            <!-- AC vent lines -->
+            <line x1="30" y1="195" x2="88" y2="195" stroke="#2563EB" stroke-width="1.5" opacity="0.6"/>
+            <line x1="30" y1="201" x2="88" y2="201" stroke="#2563EB" stroke-width="1.5" opacity="0.4"/>
+            <line x1="30" y1="207" x2="88" y2="207" stroke="#2563EB" stroke-width="1.5" opacity="0.3"/>
+            <!-- AC power LED -->
+            <circle cx="76" cy="218" r="3" fill="#22C55E"/>
+            <!-- Airflow lines -->
+            <path d="M40 170 Q50 160 40 150" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+            <path d="M55 165 Q65 152 55 140" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+            <path d="M70 168 Q80 155 70 143" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.3"/>
+            <!-- Toolbox -->
+            <rect x="188" y="190" width="56" height="36" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+            <rect x="200" y="184" width="32" height="10" rx="5" fill="#334155" stroke="#475569" stroke-width="1"/>
+            <line x1="188" y1="204" x2="244" y2="204" stroke="#334155" stroke-width="2"/>
+            <!-- Toolbox clasps -->
+            <circle cx="201" cy="196" r="3" fill="#475569"/>
+            <circle cx="231" cy="196" r="3" fill="#475569"/>
+            <!-- Stars / sparkles -->
+            <circle cx="32" cy="100" r="2" fill="#60A5FA" opacity="0.6"/>
+            <circle cx="248" cy="90" r="2" fill="#60A5FA" opacity="0.4"/>
+            <circle cx="256" cy="140" r="1.5" fill="#93C5FD" opacity="0.5"/>
+            <circle cx="24" cy="145" r="1.5" fill="#93C5FD" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label">Happy customers</div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-num">4.9★</div>
+        <div class="badge-label">Google Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="inner">
+    <div class="section-header centered">
+      <span class="section-eyebrow">What We Do</span>
+      <h2 class="section-headline">Complete Aircon Solutions</h2>
+      <p class="section-sub">Every service performed by certified technicians using professional-grade equipment. We get it right the first time.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <h3>Aircon Servicing</h3>
+        <p>Complete cleaning and inspection of your air conditioning system. We clean filters, check refrigerant levels, and ensure peak performance.</p>
+        <a href="#contact" class="service-link">
+          Book Service
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3>Aircon Repair</h3>
+        <p>Fast diagnostics and expert repairs for all makes and models. From refrigerant leaks to faulty compressors — no job too complex.</p>
+        <a href="#contact" class="service-link">
+          Book Repair
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <h3>Aircon Installation</h3>
+        <p>Professional installation of new units with proper mounting, piping, and electrical connections. Supply and install packages available.</p>
+        <a href="#contact" class="service-link">
+          Get Quote
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+            <circle cx="18" cy="6" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="18" r="3"/>
+          </svg>
+        </div>
+        <h3>Chemical Cleaning</h3>
+        <p>Deep chemical wash to remove bacteria, mold, and stubborn buildup. Restores efficiency, eliminates odors, and extends unit lifespan.</p>
+        <a href="#contact" class="service-link">
+          Book Cleaning
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Why ArcticAir</span>
+      <h2 class="section-headline">Built on Trust.<br>Proven by Results.</h2>
+      <p class="section-sub">We've maintained over 2,400 homes and businesses across Singapore. Here's what sets us apart.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Same-Day Service</h3>
+          <p>Call before noon and we'll be at your door the same day. For urgent breakdowns, our rapid response team is on standby 7 days a week.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Certified Technicians</h3>
+          <p>All our technicians are BCA-registered, NEA-certified, and undergo regular training. We send experienced professionals, never trainees.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Transparent Pricing</h3>
+          <p>No hidden fees. No surprise charges. We provide a full written quote before any work begins — and we stick to it, every single time.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Satisfaction Guarantee</h3>
+          <p>Not happy with our work? We'll return and fix it at no extra cost. We stand behind every job with a 30-day workmanship guarantee.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="inner">
+    <div class="section-header centered">
+      <span class="section-eyebrow">Customer Reviews</span>
+      <h2 class="section-headline">Trusted by Thousands</h2>
+      <p class="section-sub">Don't take our word for it. Here's what our customers have to say about working with us.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"ArcticAir saved us on the hottest day of the year. Our aircon broke down and they had a technician at our place within 2 hours. Fixed it completely and the price was fair. Absolutely 5 stars."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #2563EB, #7C3AED);">S</div>
+          <div>
+            <div class="reviewer-name">Sarah Tan</div>
+            <div class="reviewer-meta">Homeowner, Toa Payoh · Verified Customer</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"We've been using ArcticAir for our entire office building's aircon maintenance for 3 years. Always professional, always on time. The quarterly servicing keeps everything running smoothly. Highly recommend."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #059669, #0891B2);">M</div>
+          <div>
+            <div class="reviewer-name">Marcus Lim</div>
+            <div class="reviewer-meta">Operations Manager, CBD Office · Commercial Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"Chemical cleaning done for 4 units in my condo. The difference is night and day — colder, quieter, no more musty smell. The technician was tidy, polite and explained everything clearly. Will book again!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: linear-gradient(135deg, #DC2626, #D97706);">P</div>
+          <div>
+            <div class="reviewer-name">Priya Nair</div>
+            <div class="reviewer-meta">Condo Owner, Bishan · Repeat Customer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="section-eyebrow">Contact Us</span>
+        <h2>Book Your Aircon Service Today</h2>
+        <p>Ready for a cooler, more comfortable home? Get in touch and we'll respond within the hour during business hours.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </div>
+          <div class="contact-detail-text">
+            <span class="label">Phone</span>
+            <a href="tel:+6591234567">+65 9123 4567</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <path d="M22 6l-10 7L2 6"/>
+            </svg>
+          </div>
+          <div class="contact-detail-text">
+            <span class="label">Email</span>
+            <a href="mailto:hello@arcticair.sg">hello@arcticair.sg</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div class="contact-detail-text">
+            <span class="label">Hours</span>
+            <span>Mon–Sat: 8am – 8pm · Sun: 9am – 5pm</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Jane" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+65 9000 0000" />
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Aircon Servicing</option>
+            <option>Aircon Repair</option>
+            <option>Aircon Installation</option>
+            <option>Chemical Cleaning</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Tell us about your aircon model, issues, or any questions…"></textarea>
+        </div>
+        <button class="form-submit" type="button">
+          Book My Appointment →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="font-size:1.15rem;">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#2563EB" stroke-width="2.2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+          ArcticAir
+        </a>
+        <p>Singapore's trusted air conditioning specialists. Licensed, insured, and committed to keeping you cool since 2013.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Aircon Servicing</a></li>
+          <li><a href="#services">Aircon Repair</a></li>
+          <li><a href="#services">Aircon Installation</a></li>
+          <li><a href="#services">Chemical Cleaning</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#why">Why ArcticAir</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+6591234567">+65 9123 4567</a></li>
+          <li><a href="mailto:hello@arcticair.sg">hello@arcticair.sg</a></li>
+          <li><a href="#">Serving All of Singapore</a></li>
+          <li><a href="#">BCA Registered Contractor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ArcticAir Pte. Ltd. All rights reserved.</p>
+      <div style="display:flex; gap:20px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    if (links.style.display === 'flex') {
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '70px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = 'rgba(15,23,42,0.98)';
+      links.style.padding = '20px 5%';
+      links.style.gap = '20px';
+      links.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+    }
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.service-card, .why-card, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Form submit feedback
+  document.querySelector('.form-submit').addEventListener('click', function() {
+    this.textContent = '✓ Request Sent! We\'ll call you shortly.';
+    this.style.background = '#059669';
+    this.disabled = true;
+  });
+</script>
+</body>
+</html>
